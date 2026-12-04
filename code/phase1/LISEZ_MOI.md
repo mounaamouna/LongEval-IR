@@ -1,4 +1,4 @@
-# Phase 1 : squelette (échéance 3 décembre)
+# Phase 1 : squelette 
 
 Installation :
     pip install -r requirements.txt
@@ -7,8 +7,8 @@ Installation :
 Fichiers :
 - preprocessing.py : nettoyage du français 
 - stats.py : lecture du corpus TREC + statistiques 
-- 01_exploration.ipynb : statistiques + les 7 graphiques demandés
+- exploration.py : statistiques + les 7 graphiques demandés
+-validate.py:validation du prétraitement.
 - sample_data/mini.trec : mini corpus de 6 documents pour tester
 
-Ouvrir le notebook : jupyter notebook 01_exploration.ipynb
-Il tourne tel quel sur le mini corpus. Remplacer CORPUS_GLOB par le vrai dossier ensuite.
+
