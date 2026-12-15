@@ -24,7 +24,7 @@ indexref = indexer.index(docs(max_docs=200))
 index = pt.IndexFactory.of(indexref)
 print(index.getCollectionStatistics().toString())
 
-# Les identifiants sont-ils bien conservés ?
+
 meta = index.getMetaIndex()
 print("Premier docno dans l'index :", meta.getItem("docno", 0))
 print("Premier docno dans le fichier :", next(docs(max_docs=1))["docno"])
