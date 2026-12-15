@@ -77,7 +77,7 @@ import pickle
 with open(os.path.join(FIGURES, "collect.pkl"), "wb") as f:
     pickle.dump(d, f)
 print("Résultats sauvegardés dans collect.pkl")
-# ======================
+
 
 
 print("Nombre total de documents traités :", len(d["docnos"]))
@@ -148,6 +148,9 @@ top_idf_filtre = sorted(
 )[:20]
 
 
+if not d["vocab_growth"]:
+    raise SystemExit("Impossible de calculer la loi de Heaps : aucun token.")
+
 T_pts, V_pts = zip(*d["vocab_growth"])
 
 x_heaps = np.log10(T_pts)
@@ -209,8 +212,16 @@ print(f"\nTermes à IDF élevé (df >= {MIN_DF}) :")
 print(top_idf_filtre)
 
 print("\nGENERATION DES GRAPHIQUES ")
+top_mots = s["Top 20 mots"]
 
-mots, freqs = zip(*s["Top 20 mots"])
+if top_mots:
+    mots, freqs = zip(*top_mots)
+
+    plt.figure(figsize=(7, 5))
+    plt.barh(mots[::-1], freqs[::-1])
+    plt.title("20 mots les plus fréquents (hors stopwords)")
+    plt.xlabel("Fréquence")
+    sauver("1_top20_mots.png")
 
 plt.figure(figsize=(7, 5))
 plt.barh(mots[::-1], freqs[::-1])
@@ -243,6 +254,9 @@ sauver("2_longueur_documents.png")
 
 
 dfs = np.array(list(d["df"].values()))
+
+if len(dfs) == 0:
+    raise SystemExit("Aucun terme après le prétraitement.")
 
 plt.figure(figsize=(7, 4))
 

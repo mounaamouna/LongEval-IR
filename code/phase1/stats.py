@@ -85,7 +85,11 @@ def summary(d):
     N, T, V = len(L), d["T"], len(tf)
     hapax = sum(1 for c in tf.values() if c == 1)
     alpha, r2 = zipf_exponent(tf)
-    idf = {t: math.log(N / n) for t, n in df.items()}
+    idf = {
+    t: math.log10(N / n)
+    for t, n in df.items()
+    if n > 0 and N > 0
+}
     return {
         "N documents": N, "T tokens": T, "Longueur moyenne": round(T / N, 1),
         "Longueur min": int(L.min()), "Longueur max": int(L.max()),

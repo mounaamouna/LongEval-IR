@@ -22,3 +22,8 @@ output/
 .env
 
 .ipynb_checkpoints/
+
+index_*/
+*.pkl
+*.zip
+*.npz

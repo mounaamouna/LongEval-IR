@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+import os
 import re
 import unicodedata
 from functools import lru_cache
@@ -24,6 +24,12 @@ _tokenizer = _nlp.tokenizer
 _stemmer = FrenchStemmer()
 _STOPWORDS = {w.replace("’", "'").lower() for w in STOP_WORDS}
 _STOPWORDS |= {"qu", "jusqu", "lorsqu", "puisqu", "quoiqu"}
+_TOKEN_RE = re.compile(r"^\w+$", re.UNICODE)
+_chemin_en = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stopwords_en_ajoutes.txt")
+if os.path.exists(_chemin_en):
+    with open(_chemin_en, encoding="utf-8") as _f:
+        _STOPWORDS |= {l.strip() for l in _f if l.strip()}
+
 _TOKEN_RE = re.compile(r"^\w+$", re.UNICODE)
 
 
